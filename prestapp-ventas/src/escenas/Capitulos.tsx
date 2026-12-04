@@ -79,9 +79,9 @@ export const cap01: PasoEscena[] = [
     dur: 300,
     caption: {
       chip: "PASO 4",
-      titulo: "Elegí *PRESTAPP PLUS*",
-      apoyo: "Revisá las condiciones del plan y tocá *Siguiente*.",
-      cartel: "Con el plan *PRESTAPP 0%* los pasos son los mismos; solo cambian las condiciones del plan.",
+      titulo: "Elegí con qué *plan* vas a hacer la venta",
+      apoyo: "Seleccioná el plan, revisá sus condiciones y tocá *Siguiente*.",
+      cartel: "Los pasos son los mismos para *PRESTAPP 0%* y *PRESTAPP PLUS*; solo cambian las condiciones de cada plan.",
       cartelDesde: 90,
     },
     pantalla: (f) => <PantallaPlan abierto={0} valor={PLUS} subir={tramo(f, 8, 32)} tabla={tramo(f, 18, 58)} siguiente={tramo(f, 40, 50)} />,
@@ -159,13 +159,13 @@ export const cap01: PasoEscena[] = [
 export const cap02: PasoEscena[] = [
   {
     dur: 200,
-    caption: { chip: "PASO 1", titulo: "El cliente toca *Validar*", apoyo: "Entra a la app de Prestapp y ve que tiene una compra pendiente de validar." },
+    caption: { chip: "PASO 1", titulo: "Tocá *Validar*", apoyo: "En el inicio de la app de Prestapp aparece la compra pendiente de validar." },
     pantalla: (f) => <CelInicio resalte={tramo(f, 30, 46) * (1 - tramo(f, 150, 170))} />,
     toques: [{ x: VALIDAR.x, y: VALIDAR.y, en: 120 }],
   },
   {
     dur: 190,
-    caption: { chip: "PASO 2", titulo: "Elige la *compra*", apoyo: "En Compras pendientes toca la compra que acabás de cargar." },
+    caption: { chip: "PASO 2", titulo: "Elegí la *compra*", apoyo: "En Compras pendientes, tocá la compra que acabás de cargar." },
     pantalla: (f) => <CelCompras resalte={tramo(f, 24, 40)} />,
     toques: [{ x: COMPRA.x, y: COMPRA.y, en: 120 }],
     barraAzul: true,
@@ -173,7 +173,7 @@ export const cap02: PasoEscena[] = [
   },
   {
     dur: 280,
-    caption: { chip: "PASO 3", titulo: "*Firma* y confirma", apoyo: "Firma con el dedo, tal como aparece en su DNI, y toca el botón verde." },
+    caption: { chip: "PASO 3", titulo: "*Firmá* y confirmá", apoyo: "Firmá con el dedo, tal como aparece en tu DNI, y tocá el botón verde." },
     pantalla: (f) => <CelFirma trazo={tramo(f, 30, 140, (t) => t)} boton={tramo(f, 140, 152)} />,
     toques: [{ x: CONFIRMAR.x, y: CONFIRMAR.y, en: 200 }],
     barraAzul: true,

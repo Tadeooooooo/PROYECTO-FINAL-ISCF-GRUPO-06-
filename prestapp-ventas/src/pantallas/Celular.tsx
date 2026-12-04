@@ -105,7 +105,7 @@ export const CelCompras: React.FC<{ resalte: number }> = ({ resalte }) => (
           <Icono nombre="tienda" tam={18} color={AZUL} grosor={2} />
         </div>
         <div style={{ marginLeft: 8, width: 108, lineHeight: 1.3 }}>
-          PROMOCIÓN PRESTAPP
+          NOMBRE DEL COMERCIO
           <div style={{ color: AZUL, fontSize: 11 }}>{VENTA.fecha}</div>
         </div>
         <div style={{ width: 96 }}>{pesos(VENTA.monto)}</div>
