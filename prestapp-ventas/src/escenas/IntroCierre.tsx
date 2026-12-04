@@ -1,12 +1,12 @@
 import React from "react";
 import { AbsoluteFill, spring, useCurrentFrame } from "remotion";
-import { LogoPastilla } from "../componentes/Base";
+import { Leyenda, LogoPastilla } from "../componentes/Base";
 import { BrowserFrame } from "../componentes/Marcos";
 import { Chip, ConVerde } from "../componentes/Textos";
 import { CLIENTE } from "../config/datos";
 import { PLANES } from "../config/planes";
 import { PantallaPlan } from "../pantallas/Web";
-import { C, COL, FPS, JAKARTA, NUNITO, RESORTE, sale, tramo } from "../estilo";
+import { C, COL, FPS, JAKARTA, NAV, NAV_ALTO, NUNITO, RESORTE, sale, tramo } from "../estilo";
 
 // Portada / intro: logo arriba a la izquierda, chip, título y, a la derecha, el navegador con "Seleccioná el PLAN".
 export const Portada: React.FC<{ animada?: boolean; dur?: number }> = ({ animada = false, dur = 999 }) => {
@@ -32,6 +32,7 @@ export const Portada: React.FC<{ animada?: boolean; dur?: number }> = ({ animada
       <BrowserFrame entra={animada ? 14 : -60}>
         <PantallaPlan abierto={0} valor={PLANES.plus.nombre} subir={1} tabla={1} siguiente={1} />
       </BrowserFrame>
+      <Leyenda x={NAV.x} y={NAV.y + NAV.barra + NAV_ALTO + 22} ancho={NAV.ancho} v={tramo(f, 30, 44)} />
     </AbsoluteFill>
   );
 };
