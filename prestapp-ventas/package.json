@@ -1,0 +1,31 @@
+{
+  "name": "prestapp-ventas",
+  "version": "1.0.0",
+  "description": "Video tutorial horizontal: cómo vender con la app de ventas de Prestapp (1920x1080, 30 fps)",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "lint": "tsc",
+    "stills": "node scripts/stills.mjs",
+    "video": "remotion render TutorialVentas out/Tutorial_App_Ventas_Prestapp.mp4 --codec=h264 --crf=16 --x264-preset=slow --image-format=png --color-space=bt709 --audio-codec=aac --audio-bitrate=320k",
+    "portada": "remotion still Portada out/Portada_Tutorial_Ventas.png"
+  },
+  "dependencies": {
+    "@fontsource/nunito-sans": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/quicksand": "^5.3.0",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "^4.0.543",
+    "@remotion/media": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
