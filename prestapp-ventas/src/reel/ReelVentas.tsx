@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence, interpolate, spring, useCurrentFrame } from "re
 import { Leyenda, LogoPastilla } from "../componentes/Base";
 import { ClickRipple, camaraEn, type Cam } from "../componentes/Interaccion";
 import { BarraNavegador, CEL, PhoneFrame } from "../componentes/Marcos";
+import { Icono } from "../componentes/Iconos";
 import { Chip, ConVerde } from "../componentes/Textos";
 import { CLIENTE, VENTA } from "../config/datos";
 import { PLANES } from "../config/planes";
@@ -135,24 +136,42 @@ const PASOS: { desde: number; hasta: number; t: TextoPaso }[] = [
   { desde: P.p8, hasta: P.cierre, t: { chip: "PASO 8", titulo: "Verificá y ¡*venta registrada*!" } },
 ];
 
+// Gancho: lo primero y más grande es que el video es SOLO PARA COMERCIOS (para que los clientes lo sepan de entrada).
 const Gancho: React.FC = () => {
   const f = useCurrentFrame();
-  const chip = tramo(f, 4, 16);
-  const tit = tramo(f, 8, 28);
-  const pill = tramo(f, 24, 40);
+  const bloque = spring({ frame: f - 2, fps: FPS, config: { damping: 13, mass: 0.7, stiffness: 160 } });
+  const tit = tramo(f, 16, 34);
+  const brillo = 0.5 + 0.5 * Math.sin(Math.max(0, f - 24) / 7);
   const fuera = tramo(f, P.p1 - 12, P.p1, sale);
   return (
-    <div style={{ position: "absolute", left: 50, top: 268, width: 980, textAlign: "center", opacity: 1 - fuera, translate: `0px ${-24 * fuera}px` }}>
-      <div style={{ opacity: chip, scale: String(0.8 + 0.2 * chip) }}>
-        <div style={{ display: "inline-block", padding: "8px 22px", borderRadius: 999, backgroundColor: C.verde, fontFamily: JAKARTA, fontWeight: 800, fontSize: 28, letterSpacing: "0.22em", color: C.noche }}>NUEVO</div>
-      </div>
-      <div style={{ marginTop: 18, fontFamily: JAKARTA, fontWeight: 800, fontSize: 74, lineHeight: 1.06, letterSpacing: "-0.02em", color: C.blanco, opacity: tit, translate: `0px ${(1 - tit) * 30}px` }}>
-        <ConVerde texto="Nueva funcionalidad en la billetera de *Prestapp*" />
-      </div>
-      <div style={{ marginTop: 22, opacity: pill, translate: `0px ${(1 - pill) * 14}px` }}>
-        <div style={{ display: "inline-block", padding: "10px 28px", borderRadius: 999, border: `2px solid ${C.verde}`, backgroundColor: "rgba(78,193,72,0.12)", fontFamily: NUNITO, fontWeight: 700, fontSize: 34, color: C.blanco }}>
-          Disponible para comercios adheridos
+    <div style={{ position: "absolute", left: 50, top: 276, width: 980, textAlign: "center", opacity: 1 - fuera, translate: `0px ${-24 * fuera}px` }}>
+      <div
+        style={{
+          margin: "0 auto",
+          width: 960,
+          height: 176,
+          borderRadius: 36,
+          backgroundColor: C.verde,
+          display: "flex",
+          alignItems: "center",
+          gap: 30,
+          padding: "0 40px",
+          boxSizing: "border-box",
+          opacity: Math.min(1, bloque * 1.5),
+          scale: String(0.82 + 0.18 * bloque),
+          boxShadow: `0 18px 44px rgba(4,6,30,0.45), 0 0 ${30 + 30 * brillo}px rgba(78,193,72,${0.25 + 0.25 * brillo})`,
+        }}
+      >
+        <div style={{ flex: "none", width: 112, height: 112, borderRadius: "50%", backgroundColor: C.noche, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Icono nombre="tienda" tam={64} color="#fff" grosor={1.9} />
         </div>
+        <div style={{ textAlign: "left" }}>
+          <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 56, lineHeight: 1.0, letterSpacing: "-0.01em", color: C.noche }}>SOLO PARA COMERCIOS</div>
+          <div style={{ marginTop: 10, fontFamily: NUNITO, fontWeight: 700, fontSize: 38, lineHeight: 1.0, color: C.noche }}>adheridos a Prestapp</div>
+        </div>
+      </div>
+      <div style={{ marginTop: 32, fontFamily: JAKARTA, fontWeight: 800, fontSize: 64, lineHeight: 1.08, letterSpacing: "-0.02em", color: C.blanco, opacity: tit, translate: `0px ${(1 - tit) * 30}px` }}>
+        <ConVerde texto="Nueva funcionalidad en la billetera de *Prestapp*" />
       </div>
     </div>
   );
