@@ -7,7 +7,7 @@ const cargar = (familia: string, archivo: string, pesos: string[]) => {
   for (const peso of pesos) loadFont({ family: familia, url: staticFile(`fonts/${archivo}-latin-${peso}-normal.woff2`), weight: peso });
   return familia;
 };
-export const JAKARTA = cargar("Plus Jakarta Sans", "plus-jakarta-sans", ["700", "800"]);
+export const JAKARTA = cargar("Plus Jakarta Sans", "plus-jakarta-sans", ["500", "700", "800"]);
 export const NUNITO = cargar("Nunito Sans", "nunito-sans", ["400", "600", "700"]);
 export const QUICKSAND = cargar("Quicksand", "quicksand", ["400", "500", "600", "700"]);
 
