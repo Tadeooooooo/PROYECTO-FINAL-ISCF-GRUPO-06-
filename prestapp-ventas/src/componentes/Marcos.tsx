@@ -45,9 +45,40 @@ export const BrowserFrame: React.FC<{ children: React.ReactNode; entra?: number;
   );
 };
 
+// ----- Barra de estado del teléfono (hora, señal, batería) -----
+export const BarraEstado: React.FC<{ color: string }> = ({ color }) => (
+  <div style={{ position: "absolute", left: 0, top: 0, width: CEL.ancho, height: 50, backgroundColor: color, color: "#fff", fontFamily: QUICKSAND }}>
+    <div style={{ position: "absolute", left: 34, top: 16, fontSize: 16, fontWeight: 700 }}>09:40</div>
+    <div style={{ position: "absolute", right: 30, top: 18, display: "flex", gap: 6, alignItems: "center" }}>
+      <div style={{ display: "flex", gap: 2, alignItems: "flex-end" }}>
+        {[5, 8, 11, 14].map((h) => (
+          <div key={h} style={{ width: 3, height: h, backgroundColor: "#fff", borderRadius: 1 }} />
+        ))}
+      </div>
+      <div style={{ width: 24, height: 12, border: "1.5px solid #fff", borderRadius: 4, padding: 1.5 }}>
+        <div style={{ width: "75%", height: "100%", backgroundColor: "#fff", borderRadius: 2 }} />
+      </div>
+    </div>
+  </div>
+);
+
+// ----- Barra de estado + barra del navegador (dice solo "Prestapp", sin dominio): 108 de alto -----
+export const BarraNavegador: React.FC<{ color?: string }> = ({ color = "#6E6E73" }) => (
+  <div style={{ position: "absolute", left: 0, top: 0, width: CEL.ancho, height: 108, backgroundColor: color, color: "#fff", fontFamily: QUICKSAND }}>
+    <BarraEstado color={color} />
+    <div style={{ position: "absolute", left: 16, top: 56, width: 40, height: 40, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Icono nombre="cerrar" tam={20} color="#fff" grosor={2.4} />
+    </div>
+    <div style={{ position: "absolute", left: 0, width: CEL.ancho, top: 64, textAlign: "center", fontSize: 18, fontWeight: 700 }}>Prestapp</div>
+    <div style={{ position: "absolute", right: 16, top: 56, width: 40, height: 40, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Icono nombre="menu" tam={20} color="#fff" grosor={2.4} />
+    </div>
+  </div>
+);
+
 // ----- Mockup de iPhone con la app del cliente (barra del navegador que dice solo "Prestapp") -----
 export const CEL = { ancho: 390, alto: 844 };
-export const PhoneFrame: React.FC<{ children: React.ReactNode; x: number; y: number; alto: number; entra?: number; sale?: number; colorBarra?: string; transform?: string }> = ({
+export const PhoneFrame: React.FC<{ children: React.ReactNode; x: number; y: number; alto: number; entra?: number; sale?: number; colorBarra?: string; transform?: string; soloMarco?: boolean }> = ({
   children,
   x,
   y,
@@ -56,6 +87,7 @@ export const PhoneFrame: React.FC<{ children: React.ReactNode; x: number; y: num
   sale,
   colorBarra = "#6E6E73",
   transform,
+  soloMarco = false,
 }) => {
   const f = useCurrentFrame();
   const e = spring({ frame: f - entra, fps: FPS, config: RESORTE });
@@ -81,28 +113,14 @@ export const PhoneFrame: React.FC<{ children: React.ReactNode; x: number; y: num
       <div style={{ position: "absolute", left: bisel, top: bisel, width: anchoPant, height: CEL.alto * k, borderRadius: 50, overflow: "hidden", backgroundColor: "#fff" }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: CEL.ancho, height: CEL.alto, transformOrigin: "0 0", transform: `scale(${k})`, fontFamily: QUICKSAND }}>
           <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform }}>
-            {/* barra de estado + barra del navegador (solo "Prestapp", sin dominio) */}
-            <div style={{ position: "absolute", left: 0, top: 0, width: CEL.ancho, height: 108, backgroundColor: colorBarra, color: "#fff" }}>
-              <div style={{ position: "absolute", left: 34, top: 16, fontSize: 16, fontWeight: 700 }}>09:40</div>
-              <div style={{ position: "absolute", right: 30, top: 18, display: "flex", gap: 6, alignItems: "center" }}>
-                <div style={{ display: "flex", gap: 2, alignItems: "flex-end" }}>
-                  {[5, 8, 11, 14].map((h) => (
-                    <div key={h} style={{ width: 3, height: h, backgroundColor: "#fff", borderRadius: 1 }} />
-                  ))}
-                </div>
-                <div style={{ width: 24, height: 12, border: "1.5px solid #fff", borderRadius: 4, padding: 1.5 }}>
-                  <div style={{ width: "75%", height: "100%", backgroundColor: "#fff", borderRadius: 2 }} />
-                </div>
-              </div>
-              <div style={{ position: "absolute", left: 16, top: 56, width: 40, height: 40, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Icono nombre="cerrar" tam={20} color="#fff" grosor={2.4} />
-              </div>
-              <div style={{ position: "absolute", left: 0, width: CEL.ancho, top: 64, textAlign: "center", fontSize: 18, fontWeight: 700 }}>Prestapp</div>
-              <div style={{ position: "absolute", right: 16, top: 56, width: 40, height: 40, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Icono nombre="menu" tam={20} color="#fff" grosor={2.4} />
-              </div>
-            </div>
-            <div style={{ position: "absolute", left: 0, top: 108, width: CEL.ancho, height: CEL.alto - 108 }}>{children}</div>
+            {soloMarco ? (
+              children
+            ) : (
+              <>
+                <BarraNavegador color={colorBarra} />
+                <div style={{ position: "absolute", left: 0, top: 108, width: CEL.ancho, height: CEL.alto - 108 }}>{children}</div>
+              </>
+            )}
           </div>
         </div>
         {/* isla dinámica */}
