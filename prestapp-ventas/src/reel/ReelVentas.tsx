@@ -46,8 +46,36 @@ export const REEL = { ancho: 1080, alto: 1920 };
 const TEL = { x: 540, y: 690, alto: 1000 };
 
 // Momentos clave (cuadros a 30 fps).
-const P = { p1: 105, p2: 235, p3: 345, p4: 420, p5: 500, p6: 600, p7: 770, p8: 1020, cierre: 1150 };
-export const DURACION_REEL = 1270;
+// Pausas: después de cada momento (cuadro del guion) la acción se detiene unos cuadros para que se pueda leer
+// la pantalla. T() convierte un cuadro del guion al cuadro real del video sumando las pausas anteriores.
+const PAUSAS: [number, number][] = [
+  [60, 30], // gancho
+  [115, 30], // inicio de la billetera
+  [172, 30], // opciones de Cobrar
+  [238, 20], // ingreso
+  [331, 15], // datos cargados
+  [351, 20], // DNI del cliente
+  [380, 15], // DNI cargado
+  [455, 40], // monto aprobado
+  [505, 20], // plan
+  [536, 20], // desplegable abierto
+  [567, 10], // plan elegido
+  [604, 20], // monto y cuotas
+  [650, 10], // listo para calcular
+  [698, 30], // valor de cuota
+  [741, 10], // forma de pago elegida
+  [775, 40], // lista para validar
+  [840, 25], // cliente: inicio
+  [887, 20], // cliente: compras pendientes
+  [971, 15], // cliente: firma
+  [986, 15], // cliente: confirmó
+  [1026, 15], // verificar
+  [1100, 40], // venta registrada
+  [1210, 30], // cierre
+];
+const T = (n: number) => n + PAUSAS.reduce((s, [p, d]) => (p < n ? s + d : s), 0);
+const P = { p1: T(105), p2: T(235), p3: T(345), p4: T(420), p5: T(500), p6: T(600), p7: T(770), p8: T(1020), cierre: T(1150) };
+export const DURACION_REEL = T(1270);
 
 // --------------------------------------------------------------- fondo vertical
 const CIRCULOS = [
@@ -210,90 +238,90 @@ const entre = (f: number, a: number, b: number) => tramo(f, a, b, cruce);
 
 // --------------------------------------------------------------- celular del comercio
 const TOQUES_COMERCIO: Toque[] = [
-  { en: 150, ...T_COBRAR },
-  { en: 203, ...T_PRESTAPP },
-  { en: 240, ...T_CUIT },
-  { en: 276, ...T_USUARIO },
-  { en: 304, ...T_PASS },
-  { en: 334, ...T_INGRESAR },
-  { en: 352, ...T_DNI },
-  { en: 386, ...T_FLECHA },
-  { en: 480, ...T_CONTINUAR },
-  { en: 515, ...T_SELECT },
-  { en: 548, ...T_PLUS },
-  { en: 578, ...T_SIGUIENTE_PLAN },
-  { en: 608, ...T_MONTO },
-  { en: 632, ...T_CUOTAS },
-  { en: 656, ...T_CALCULAR },
-  { en: 704, ...T_FORMA },
-  { en: 724, ...T_PAGO },
-  { en: 748, ...T_SIGUIENTE_MONTO },
-  { en: 1045, ...T_VERIFICAR },
+  { en: T(150), ...T_COBRAR },
+  { en: T(203), ...T_PRESTAPP },
+  { en: T(240), ...T_CUIT },
+  { en: T(276), ...T_USUARIO },
+  { en: T(304), ...T_PASS },
+  { en: T(334), ...T_INGRESAR },
+  { en: T(352), ...T_DNI },
+  { en: T(386), ...T_FLECHA },
+  { en: T(480), ...T_CONTINUAR },
+  { en: T(515), ...T_SELECT },
+  { en: T(548), ...T_PLUS },
+  { en: T(578), ...T_SIGUIENTE_PLAN },
+  { en: T(608), ...T_MONTO },
+  { en: T(632), ...T_CUOTAS },
+  { en: T(656), ...T_CALCULAR },
+  { en: T(704), ...T_FORMA },
+  { en: T(724), ...T_PAGO },
+  { en: T(748), ...T_SIGUIENTE_MONTO },
+  { en: T(1045), ...T_VERIFICAR },
 ];
 
 const PANTALLAS_COMERCIO: Tramo[] = [
-  { desde: 0, render: (f) => <Billetera resalte={entre(f, 122, 140) * (1 - entre(f, 152, 160))} /> },
-  { desde: 160, render: (f) => <Cobrar resalte={entre(f, 178, 194) * (1 - entre(f, 205, 213))} /> },
+  { desde: T(0), render: (f) => <Billetera resalte={entre(f, T(122), T(140)) * (1 - entre(f, T(152), T(160)))} /> },
+  { desde: T(160), render: (f) => <Cobrar resalte={entre(f, T(178), T(194)) * (1 - entre(f, T(205), T(213)))} /> },
   {
-    desde: 214,
+    desde: T(214),
     render: (f) => {
-      const foco = f >= 304 ? "pass" : f >= 276 ? "usuario" : f >= 240 ? "cuit" : undefined;
+      const foco = f >= T(304) ? "pass" : f >= T(276) ? "usuario" : f >= T(240) ? "cuit" : undefined;
       return (
         <Login
-          cuit={f >= 244 ? tipear(LOGIN_DATOS.cuit, f, 244, 2) : ""}
-          usuario={f >= 280 ? tipear(LOGIN_DATOS.usuario, f, 280, 1.5) : ""}
-          pass={f >= 308 ? Math.min(LOGIN_DATOS.pass, Math.floor((f - 308) / 2) + 1) : 0}
-          foco={f < 334 ? foco : undefined}
+          cuit={f >= T(244) ? tipear(LOGIN_DATOS.cuit, f, T(244), 2) : ""}
+          usuario={f >= T(280) ? tipear(LOGIN_DATOS.usuario, f, T(280), 1.5) : ""}
+          pass={f >= T(308) ? Math.min(LOGIN_DATOS.pass, Math.floor((f - T(308)) / 2) + 1) : 0}
+          foco={f < T(334) ? foco : undefined}
           caret={parpadeo(f)}
-          ingresar={entre(f, 324, 330)}
+          ingresar={entre(f, T(324), T(330))}
         />
       );
     },
   },
-  { desde: 342, render: (f) => <Buscar dni={f >= 356 ? tipear(CLIENTE.dniTipeo, f, 356, 2) : ""} foco={f >= 352} caret={parpadeo(f)} flecha={entre(f, 372, 378)} /> },
-  { desde: 396, render: (f) => <Aprobado v={tramo(f, 400, 420)} resalte={entre(f, 432, 444) * (1 - entre(f, 466, 476))} /> },
+  { desde: T(342), render: (f) => <Buscar dni={f >= T(356) ? tipear(CLIENTE.dniTipeo, f, T(356), 2) : ""} foco={f >= T(352)} caret={parpadeo(f)} flecha={entre(f, T(372), T(378))} /> },
+  { desde: T(396), render: (f) => <Aprobado v={tramo(f, T(400), T(420))} resalte={entre(f, T(432), T(444)) * (1 - entre(f, T(466), T(476)))} /> },
   {
-    desde: 490,
+    desde: T(490),
     render: (f) => {
-      const abierto = entre(f, 518, 526) * (1 - entre(f, 550, 557));
-      return <Plan abierto={abierto} resaltado={f >= 534 ? 1 : undefined} valor={f >= 551 ? PLANES.plus.nombre : undefined} siguiente={entre(f, 558, 566)} />;
+      const abierto = entre(f, T(518), T(526)) * (1 - entre(f, T(550), T(557)));
+      return <Plan abierto={abierto} resaltado={f >= T(534) ? 1 : undefined} valor={f >= T(551) ? PLANES.plus.nombre : undefined} siguiente={entre(f, T(558), T(566))} />;
     },
   },
   {
-    desde: 590,
+    desde: T(590),
     render: (f) => (
       <Monto
-        monto={f >= 612 ? tipear("150.000", f, 612, 2) : ""}
-        cuotas={f >= 636 ? tipear(String(VENTA.cuotas), f, 636, 2) : ""}
-        foco={f >= 704 ? undefined : f >= 632 ? "cuotas" : f >= 608 ? "monto" : undefined}
+        monto={f >= T(612) ? tipear("150.000", f, T(612), 2) : ""}
+        cuotas={f >= T(636) ? tipear(String(VENTA.cuotas), f, T(636), 2) : ""}
+        foco={f >= T(704) ? undefined : f >= T(632) ? "cuotas" : f >= T(608) ? "monto" : undefined}
         caret={parpadeo(f)}
-        calcular={entre(f, 642, 648)}
-        resultado={entre(f, 660, 672)}
-        scroll={SCROLL_MONTO * entre(f, 674, 696)}
-        forma={entre(f, 707, 713) * (1 - entre(f, 726, 732))}
-        formaValor={f >= 727 ? VENTA.formaDePago : undefined}
-        resaltadoForma={f >= 716 ? 0 : undefined}
-        siguiente={entre(f, 732, 740)}
+        calcular={entre(f, T(642), T(648))}
+        resultado={entre(f, T(660), T(672))}
+        scroll={SCROLL_MONTO * entre(f, T(674), T(696))}
+        forma={entre(f, T(707), T(713)) * (1 - entre(f, T(726), T(732)))}
+        formaValor={f >= T(727) ? VENTA.formaDePago : undefined}
+        resaltadoForma={f >= T(716) ? 0 : undefined}
+        siguiente={entre(f, T(732), T(740))}
       />
     ),
   },
-  { desde: 760, render: (f) => <Lista giro={(f - 760) * 4} resalte={entre(f, 1028, 1038) * (1 - entre(f, 1047, 1054))} /> },
-  { desde: 1056, render: (f) => <Registrada toast={entre(f, 1060, 1072)} v={tramo(f, 1062, 1095)} /> },
+  { desde: T(760), render: (f) => <Lista giro={(f - T(760)) * 4} resalte={entre(f, T(1028), T(1038)) * (1 - entre(f, T(1047), T(1054)))} /> },
+  { desde: T(1056), render: (f) => <Registrada toast={entre(f, T(1060), T(1072))} v={tramo(f, T(1062), T(1095))} /> },
 ];
 
 // Zoom suave dentro del celular en el monto disponible.
 const CAMS_COMERCIO: Cam[] = [
-  { en: 0, z: 1 },
-  { en: 428, z: 1.12, foco: [195, 108 + 440] },
-  { en: 470, z: 1 },
+  { en: T(0), z: 1 },
+  { en: T(428), z: 1.12, foco: [195, 108 + 440] },
+  { en: T(470), z: 1 },
 ];
 
 // --------------------------------------------------------------- celular del cliente
-const C0 = 812; // entra el celular del cliente
+const C0 = T(812); // entra el celular del cliente
 const TOQUES_CLIENTE: Toque[] = [
-  { en: 868, x: VALIDAR.x, y: VALIDAR.y + 108 },
-  { en: 908, x: COMPRA.x, y: COMPRA.y + 108 },
-  { en: 978, x: CONFIRMAR.x, y: CONFIRMAR.y + 108 },
+  { en: T(868), x: VALIDAR.x, y: VALIDAR.y + 108 },
+  { en: T(908), x: COMPRA.x, y: COMPRA.y + 108 },
+  { en: T(978), x: CONFIRMAR.x, y: CONFIRMAR.y + 108 },
 ];
 const ConBarra: React.FC<{ color?: string; children: React.ReactNode }> = ({ color, children }) => (
   <div style={{ position: "absolute", inset: 0, backgroundColor: "#fff" }}>
@@ -303,26 +331,26 @@ const ConBarra: React.FC<{ color?: string; children: React.ReactNode }> = ({ col
 );
 const PANTALLAS_CLIENTE: Tramo[] = [
   {
-    desde: 0,
+    desde: T(0),
     render: (f) => (
       <ConBarra>
-        <CelInicio resalte={entre(f, 846, 860) * (1 - entre(f, 870, 878))} />
+        <CelInicio resalte={entre(f, T(846), T(860)) * (1 - entre(f, T(870), T(878)))} />
       </ConBarra>
     ),
   },
   {
-    desde: 878,
+    desde: T(878),
     render: (f) => (
       <ConBarra color={C.appAzul}>
-        <CelCompras resalte={entre(f, 888, 900) * (1 - entre(f, 910, 918))} />
+        <CelCompras resalte={entre(f, T(888), T(900)) * (1 - entre(f, T(910), T(918)))} />
       </ConBarra>
     ),
   },
   {
-    desde: 918,
+    desde: T(918),
     render: (f) => (
       <ConBarra color={C.appAzul}>
-        <CelFirma trazo={tramo(f, 926, 964, cruce)} boton={entre(f, 964, 970)} />
+        <CelFirma trazo={tramo(f, T(926), T(964), cruce)} boton={entre(f, T(964), T(970))} />
       </ConBarra>
     ),
   },
@@ -340,11 +368,11 @@ const Etiqueta: React.FC<{ texto: string; v: number }> = ({ texto, v }) => (
 export const ReelVentas: React.FC = () => {
   const f = useCurrentFrame();
   // El celular del comercio sale a la izquierda mientras el cliente valida, y vuelve.
-  const dxComercio = -1000 * entre(f, 805, 830) + 1000 * entre(f, 1000, 1025);
-  const dxCliente = 1000 * (1 - entre(f, C0, C0 + 25)) + 1000 * entre(f, 995, 1020);
+  const dxComercio = -1000 * entre(f, T(805), T(830)) + 1000 * entre(f, T(1000), T(1025));
+  const dxCliente = 1000 * (1 - entre(f, C0, C0 + 25)) + 1000 * entre(f, T(995), T(1020));
   const logo = spring({ frame: f - 2, fps: FPS, config: RESORTE });
   const finLogo = tramo(f, P.cierre - 4, P.cierre + 8, sale);
-  const leyenda = tramo(f, 60, 76) * (1 - tramo(f, P.cierre - 4, P.cierre + 6));
+  const leyenda = tramo(f, T(60), T(76)) * (1 - tramo(f, P.cierre - 4, P.cierre + 6));
   return (
     <AbsoluteFill style={{ backgroundColor: C.noche }}>
       <FondoVertical />
@@ -361,14 +389,14 @@ export const ReelVentas: React.FC = () => {
 
       {(
         <div style={{ position: "absolute", inset: 0, translate: `${dxComercio}px 0px` }}>
-          <PhoneFrame x={TEL.x} y={TEL.y} alto={TEL.alto} entra={40} sale={P.cierre} soloMarco transform={camaraEn(CAMS_COMERCIO, f, CEL.ancho, CEL.alto)}>
+          <PhoneFrame x={TEL.x} y={TEL.y} alto={TEL.alto} entra={T(40)} sale={P.cierre} soloMarco transform={camaraEn(CAMS_COMERCIO, f, CEL.ancho, CEL.alto)}>
             <Pantallas tramos={PANTALLAS_COMERCIO} />
             <Toques lista={TOQUES_COMERCIO} />
           </PhoneFrame>
         </div>
       )}
 
-      {f >= C0 - 2 && f < 1022 && (
+      {f >= C0 - 2 && f < T(1022) && (
         <>
           <div style={{ position: "absolute", inset: 0, translate: `${dxCliente}px 0px` }}>
             <PhoneFrame x={TEL.x} y={TEL.y} alto={TEL.alto} entra={-100} soloMarco>
@@ -376,7 +404,7 @@ export const ReelVentas: React.FC = () => {
               <Toques lista={TOQUES_CLIENTE} />
             </PhoneFrame>
           </div>
-          <Etiqueta texto="CELULAR DE TU CLIENTE" v={entre(f, C0 + 14, C0 + 28) * (1 - entre(f, 988, 998))} />
+          <Etiqueta texto="CELULAR DE TU CLIENTE" v={entre(f, C0 + 14, C0 + 28) * (1 - entre(f, T(988), T(998)))} />
         </>
       )}
 
@@ -391,21 +419,21 @@ export const ReelVentas: React.FC = () => {
 
 // Cuadros para revisar (uno por momento clave).
 export const ESCENAS_REEL = [
-  { nombre: "r00-gancho", frame: 90 },
-  { nombre: "r01-billetera", frame: 140 },
-  { nombre: "r02-cobrar", frame: 196 },
-  { nombre: "r03-login", frame: 318 },
-  { nombre: "r04-dni", frame: 380 },
-  { nombre: "r05-aprobado", frame: 450 },
-  { nombre: "r06-plan-desplegable", frame: 540 },
-  { nombre: "r07-plan-elegido", frame: 570 },
-  { nombre: "r08-monto", frame: 650 },
-  { nombre: "r09-monto-forma", frame: 720 },
-  { nombre: "r10-lista", frame: 795 },
-  { nombre: "r11-cliente-inicio", frame: 855 },
-  { nombre: "r12-cliente-compras", frame: 898 },
-  { nombre: "r13-cliente-firma", frame: 970 },
-  { nombre: "r14-verificar", frame: 1040 },
-  { nombre: "r15-registrada", frame: 1110 },
-  { nombre: "r16-cierre", frame: 1240 },
+  { nombre: "r00-gancho", frame: T(90) },
+  { nombre: "r01-billetera", frame: T(140) },
+  { nombre: "r02-cobrar", frame: T(196) },
+  { nombre: "r03-login", frame: T(318) },
+  { nombre: "r04-dni", frame: T(380) },
+  { nombre: "r05-aprobado", frame: T(450) },
+  { nombre: "r06-plan-desplegable", frame: T(540) },
+  { nombre: "r07-plan-elegido", frame: T(570) },
+  { nombre: "r08-monto", frame: T(650) },
+  { nombre: "r09-monto-forma", frame: T(720) },
+  { nombre: "r10-lista", frame: T(795) },
+  { nombre: "r11-cliente-inicio", frame: T(855) },
+  { nombre: "r12-cliente-compras", frame: T(898) },
+  { nombre: "r13-cliente-firma", frame: T(970) },
+  { nombre: "r14-verificar", frame: T(1040) },
+  { nombre: "r15-registrada", frame: T(1110) },
+  { nombre: "r16-cierre", frame: T(1240) },
 ];
