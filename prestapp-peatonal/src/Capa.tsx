@@ -11,9 +11,11 @@ const C = { verde: "#4EC148", noche: "#171F54", rojo: "#E0393E", blanco: "#FFFFF
 const suave = Easing.bezier(0.22, 1, 0.36, 1);
 const tramo = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: suave });
 
-// Zona de textos: tercio inferior (arriba de la zona que tapa la interfaz de Instagram, que empieza en ~1500).
+// Subtítulos en el tercio inferior y, DEBAJO de ellos, el cartel de la pregunta (compacto): en todas las tomas
+// esa zona es piernas o piso, así no se tapan caras ni torsos. Arriba no sirve: en los planos cerrados las cabezas
+// llegan casi al borde superior.
 const SUB_Y = 1290; // centro de los subtítulos
-const CARTEL_ABAJO = 1180; // borde inferior del cartel de la pregunta
+const CARTEL_ARRIBA = 1384; // borde superior del cartel de la pregunta
 
 // ------------------------------------------------------------------ subtítulos
 // Blanco con borde negro grueso (como el cartel "Que River gane siempre" del video). La palabra que se está
@@ -80,14 +82,14 @@ const Subtitulos: React.FC<{ t: number }> = ({ t }) => {
 // ------------------------------------------------------------------ cartel de la pregunta
 const Encabezado: React.FC<{ texto: string; color?: string }> = ({ texto, color = C.verde }) => (
   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-    <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 25, letterSpacing: "0.2em", color }}>{texto}</div>
-    <Img src={staticFile("logos/prestapp_icono.png")} style={{ height: 40, width: (40 * 374) / 453 }} />
+    <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 21, letterSpacing: "0.2em", color }}>{texto}</div>
+    <Img src={staticFile("logos/prestapp_icono.png")} style={{ height: 30, width: (30 * 374) / 453 }} />
   </div>
 );
 
 const Numero: React.FC<{ valor: number; ultimo: number; t: number }> = ({ valor, ultimo, t }) => {
   const pop = ultimo > 0 ? interpolate(t - ultimo, [0, 0.08, 0.4], [1, 1.45, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
-  return <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 84, lineHeight: 1, scale: String(pop) }}>{valor}</div>;
+  return <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 52, lineHeight: 1, scale: String(pop) }}>{valor}</div>;
 };
 
 const Marcador: React.FC<{ t: number }> = ({ t }) => {
@@ -99,27 +101,27 @@ const Marcador: React.FC<{ t: number }> = ({ t }) => {
     <div
       style={{
         flex: 1,
-        height: 150,
+        height: 74,
         borderRadius: 22,
         backgroundColor: fondo,
         color,
         display: "flex",
-        flexDirection: "column",
+        flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        gap: 8,
+        gap: 18,
         boxShadow: brillo > 0 ? `0 0 0 ${5 * brillo}px #FFD54A, 0 0 ${26 * brillo}px rgba(255,213,74,0.8)` : undefined,
         scale: String(1 + 0.04 * brillo),
       }}
     >
-      <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 30, letterSpacing: "0.06em" }}>{titulo}</div>
+      <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 26, letterSpacing: "0.06em" }}>{titulo}</div>
       <Numero valor={lista.length} ultimo={lista.length ? lista[lista.length - 1].en : 0} t={t} />
     </div>
   );
   return (
-    <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 18 }}>
+    <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 14 }}>
       {caja("GRINCH", C.verde, C.noche, grinch, 0)}
-      <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 34, color: C.noche }}>VS</div>
+      <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 26, color: C.noche }}>VS</div>
       {caja("PAPÁ NOEL", C.rojo, C.blanco, noel, gana)}
     </div>
   );
@@ -138,14 +140,14 @@ const Cartel: React.FC<{ p: Pregunta; t: number }> = ({ p, t }) => {
         position: "absolute",
         left: 70,
         width: 940,
-        bottom: 1920 - CARTEL_ABAJO,
+        top: CARTEL_ARRIBA,
         boxSizing: "border-box",
-        padding: "26px 34px 30px",
-        borderRadius: 32,
+        padding: "14px 26px 16px",
+        borderRadius: 26,
         backgroundColor: "rgba(255,255,255,0.96)",
         boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
         opacity: entra * (1 - sale),
-        translate: `0px ${(1 - entra) * 40}px`,
+        translate: `0px ${(1 - entra) * 24}px`,
       }}
     >
       <Encabezado texto={ganador ? "¡GANA PAPÁ NOEL!" : conMarcador ? "PREGUNTA 3 · ¿GRINCH O PAPÁ NOEL?" : `PREGUNTA ${p.numero}`} color={ganador ? C.rojo : C.verde} />
@@ -154,7 +156,7 @@ const Cartel: React.FC<{ p: Pregunta; t: number }> = ({ p, t }) => {
           <Marcador t={t} />
         </div>
       ) : (
-        <div style={{ marginTop: 10, fontFamily: JAKARTA, fontWeight: 800, fontSize: 46, lineHeight: 1.14, letterSpacing: "-0.015em", color: C.noche }}>
+        <div style={{ marginTop: 4, fontFamily: JAKARTA, fontWeight: 800, fontSize: 36, lineHeight: 1.14, letterSpacing: "-0.015em", color: C.noche }}>
           {palabras.map((w, i) => {
             const en = p.ini + ((p.habla - p.ini) * i) / palabras.length;
             const v = tramo(t, en, en + 0.18);
