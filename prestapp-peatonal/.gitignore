@@ -1,0 +1,7 @@
+node_modules
+out/*.mp4
+out/*.webm
+out/*.mov
+out/capa/
+out/tmp/
+public/original*

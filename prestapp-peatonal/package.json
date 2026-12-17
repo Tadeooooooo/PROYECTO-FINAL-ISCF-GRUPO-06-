@@ -1,0 +1,28 @@
+{
+  "name": "prestapp-peatonal",
+  "version": "1.0.0",
+  "description": "Capa de subtitulos, preguntas y contador para el video de preguntas en la peatonal (1080x1920, 60 fps). Se compone sobre el video original con ffmpeg sin tocar cortes, tiempos, resolucion ni audio.",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "lint": "tsc",
+    "stills": "node scripts/stills.mjs",
+    "capa": "node scripts/capa.mjs",
+    "video": "bash scripts/componer.sh"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "^4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
