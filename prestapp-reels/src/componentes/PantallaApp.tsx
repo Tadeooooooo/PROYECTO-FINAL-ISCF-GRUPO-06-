@@ -44,6 +44,7 @@ const accionesApp: { etiqueta: string; icono: React.ReactNode; x: number; y: num
 
 export const PantallaApp: React.FC<{
   readonly saldo: number;
+  /** Texto de la TNA del encabezado; "" la oculta (piezas sin porcentajes). */
   readonly tnaTexto: string;
   readonly movimientos: Movimiento[];
   readonly concepto: string;
@@ -75,6 +76,7 @@ export const PantallaApp: React.FC<{
         </div>
         {/* Logo blanco, TNA y campana */}
         <Img src={staticFile("brand/logo-horizontal-blanco.png")} style={{ position: "absolute", left: 46, top: 128, width: 190 }} />
+        {tnaTexto !== "" && (
         <div
           style={{
             ...texto,
@@ -95,6 +97,7 @@ export const PantallaApp: React.FC<{
           <IconoFlechaArriba tamano={26} color={colores.azulApp} />
           {tnaTexto}
         </div>
+        )}
         <div
           style={{
             position: "absolute",

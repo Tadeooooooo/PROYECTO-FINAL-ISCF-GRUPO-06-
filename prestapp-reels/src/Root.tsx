@@ -16,6 +16,7 @@ import { datosLink } from "./piezas/link/datos";
 import { duracionLink, LinkPrestapp } from "./piezas/link/LinkPrestapp";
 import { datosContador } from "./piezas/contador/datos";
 import { Contador, duracionContador } from "./piezas/contador/Contador";
+import { DURACION_TIKTOK, PortadaTikTokQueEs, STILLS_TIKTOK, TikTokQueEsPrestapp } from "./tiktok/QueEsPrestapp";
 import { ALTO_PORTADA, ANCHO_PORTADA, CapturaPantalla, NOMBRES_CAPTURAS, NOMBRES_PORTADAS, PortadaCelular } from "./piezas/portadas/Portadas";
 
 export const RemotionRoot: React.FC = () => {
@@ -144,6 +145,18 @@ export const RemotionRoot: React.FC = () => {
             defaultProps={{ pantalla }}
           />
         ))}
+      </Folder>
+      <Folder name="TikTok">
+        <Composition
+          id="TikTokQueEsPrestapp"
+          component={TikTokQueEsPrestapp}
+          durationInFrames={DURACION_TIKTOK}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ stills: STILLS_TIKTOK }}
+        />
+        <Still id="PortadaTikTokQueEsPrestapp" component={PortadaTikTokQueEs} width={1080} height={1920} />
       </Folder>
     </>
   );
