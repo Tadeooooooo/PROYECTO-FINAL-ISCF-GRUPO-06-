@@ -2,16 +2,17 @@
  * CONFIGURACIÓN — TikTok "¿Qué es Prestapp?" (1080x1920, 30 fps, 24 s)
  *
  * Todos los textos, tiempos y colores del video están acá (no en los componentes).
- * - Lo que va entre *asteriscos* sale en verde (una sola idea por titular).
+ * - Lo que va entre *asteriscos* sale en verde (una sola idea por titular) y se subraya al aparecer.
  * - "\n" = salto de línea.
- * - Tiempos en CUADROS a 30 fps (30 cuadros = 1 segundo).
- * - Subtítulos: cuando grabes la voz (public/voz.mp3), corregí "desde"/"hasta" de cada frase para que coincidan.
+ * - Tiempos en CUADROS a 30 fps (30 cuadros = 1 segundo). La música va a 120 BPM: 1 tiempo = 15 cuadros,
+ *   así que los cambios de escena caen siempre sobre un tiempo de la canción.
+ * - Sin voz en off: el video se entiende solo con los titulares (no hay subtítulos de voz).
  */
 
 export const FPS = 30;
+export const CUADROS_POR_TIEMPO = 15; // 120 BPM
 
 // ---------------------------------------------------------------- colores
-// Del brief del video. Verde e azul de marca coinciden con los del isotipo que ya usamos en las piezas.
 export const COLORES = {
   azulPrestapp: "#283B96",
   azulNoche: "#1A2466",
@@ -25,10 +26,17 @@ export const COLORES = {
 // ---------------------------------------------------------------- zonas seguras de TikTok
 // Arriba 160 px, abajo 450 px, derecha 140 px. Todo el texto importante va dentro de este rectángulo.
 export const AREA_SEGURA = { x0: 60, x1: 940, y0: 160, y1: 1470 };
-export const CENTRO_X = (AREA_SEGURA.x0 + AREA_SEGURA.x1) / 2; // 500: eje de los textos centrados
+/** Eje vertical común de TODO el diseño (títulos, celular, chips, logo): centro del área segura. */
+export const EJE_X = (AREA_SEGURA.x0 + AREA_SEGURA.x1) / 2; // 500
+
+// Grilla vertical fija (igual en todas las escenas, para que nada quede desalineado).
+export const GRILLA = {
+  etiqueta: 196, // chip chico arriba del título
+  titulo: 272, // primera línea del título
+  celular: 640, // borde superior del celular
+};
 
 // ---------------------------------------------------------------- escenas
-// Un cambio visual cada 1,5 a 2,5 s. Total: 720 cuadros = 24 s.
 export const ESCENAS = {
   gancho: { desde: 0, dur: 60 },
   queEs: { desde: 60, dur: 90 },
@@ -45,19 +53,22 @@ export const CUADROS_LOOP = 10;
 
 // ---------------------------------------------------------------- textos de cada escena
 export const TEXTOS = {
-  gancho: { titulo: "¿Qué es\n*Prestapp*?" },
-  queEs: { chip: "BILLETERA VIRTUAL", titulo: "Una *billetera\nvirtual*\nde Entre Ríos" },
+  gancho: { titulo: "¿Qué es\n*Prestapp*?", bajada: "Te lo explico en 20 segundos" /* + flecha animada (sin emoji en el diseño) */ },
+  queEs: { etiqueta: "BILLETERA VIRTUAL", titulo: "Una *billetera\nvirtual*\nde Entre Ríos" },
   cuotas: {
+    etiqueta: "COMPRAS",
     titulo: "Comprá en\n*cuotas con DNI*",
     bajada: "en comercios adheridos",
     // Datos FICTICIOS de la pantalla del cliente.
     nombreCliente: "JUAN PÉREZ",
     disponible: "$350.000",
   },
-  qr: { titulo: "*Pagá con QR*\ny transferí\nal instante", cambioPantalla: 45 /* cuadro (dentro de la escena) del corte QR → transferir */ },
-  servicios: { titulo: "*Pagá tus\nservicios*\ndesde la app", iconos: ["Luz", "Agua", "Celular", "Gas"] },
+  qr: { etiqueta: "PAGAR CON QR · TRANSFERENCIAS", titulo: "*Pagá con QR*\ny transferí\nal instante", cambioPantalla: 45 /* cuadro (dentro de la escena) del paso QR → transferir */ },
+  servicios: { etiqueta: "PAGAR SERVICIOS", titulo: "*Pagá tus\nservicios*\ndesde la app", iconos: ["Luz", "Agua", "Celular", "Gas"] },
   rendimientos: {
+    etiqueta: "RENDIMIENTOS",
     titulo: "Tu saldo genera\n*rendimientos*\ntodos los días",
+    tarjeta: "Tu saldo",
     legal: "Simulación informativa. TNA de referencia sujeta a variación. Rendimientos no garantizados.",
   },
   resumen: { titulo: "Todo en\n*una sola app*", chips: ["Cuotas con DNI", "Pago con QR", "Transferencias", "Servicios"] },
@@ -65,35 +76,14 @@ export const TEXTOS = {
   leyendaDatos: "Datos de ejemplo",
 };
 
-// ---------------------------------------------------------------- subtítulos (voz en off)
-// Cada frase de la voz aparece como texto. "*palabra*" = resaltada en verde. Una o dos líneas.
-export type Subtitulo = { desde: number; hasta: number; texto: string };
-export const SUBTITULOS: Subtitulo[] = [
-  { desde: 0, hasta: 28, texto: "¿Qué es *Prestapp*?" },
-  { desde: 28, hasta: 60, texto: "Te lo explico en 20 segundos 👇" },
-  { desde: 60, hasta: 105, texto: "Es una *billetera virtual*" },
-  { desde: 105, hasta: 150, texto: "de *Entre Ríos*…" },
-  { desde: 150, hasta: 205, texto: "…para comprar en *cuotas con tu DNI*" },
-  { desde: 205, hasta: 270, texto: "en comercios adheridos." },
-  { desde: 270, hasta: 315, texto: "*Pagás con QR*," },
-  { desde: 315, hasta: 360, texto: "*transferís* al instante…" },
-  { desde: 360, hasta: 450, texto: "…*pagás tus servicios*…" },
-  { desde: 450, hasta: 495, texto: "…y tu saldo genera *rendimientos*" },
-  { desde: 495, hasta: 540, texto: "todos los días." },
-  { desde: 540, hasta: 630, texto: "Todo en *una sola app*." },
-  { desde: 630, hasta: 675, texto: "*Descargá Prestapp*" },
-  { desde: 675, hasta: 715, texto: "desde el link de nuestro perfil." },
-];
-
 // ---------------------------------------------------------------- audio (todo opcional)
-// Si los archivos no están en public/, el video se renderiza igual, sin sonido.
+// Si un archivo no está en public/, el video se renderiza igual.
 export const AUDIO = {
-  voz: "voz.mp3",
-  musica: "musica.mp3",
-  pop: "pop.mp3",
-  volumenMusica: 0.18, // 15–20 %
-  volumenMusicaConVoz: 0.08, // baja al 8 % mientras habla la voz
+  musica: "musica-tiktok-que-es.wav",
+  pop: "pop-tiktok.wav",
+  volumenMusica: 0.9, // sin voz: la música va adelante (ya viene normalizada)
   volumenPop: 0.6,
+  fundidoFinal: 18, // cuadros de fundido de la música al final
 };
 
 // ---------------------------------------------------------------- textura
