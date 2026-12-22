@@ -78,9 +78,13 @@ export const TEXTOS = {
 
 // ---------------------------------------------------------------- audio (todo opcional)
 // Si un archivo no está en public/, el video se renderiza igual.
+// Versión para publicar: SIN música. El tema se suma al publicar, desde la Biblioteca de Música Comercial de TikTok
+// (los cortes caen cada 2 a 4 s; un tema de ~120 BPM acompaña mejor). Para revisar con un tema propio con licencia
+// comercial, poné el archivo en public/ y su nombre en "musica". Los "pop" quedan apagados ("") porque no
+// coincidirían con el tempo del tema que se elija en TikTok.
 export const AUDIO = {
-  musica: "musica-tiktok-que-es.wav",
-  pop: "pop-tiktok.wav",
+  musica: "",
+  pop: "",
   volumenMusica: 0.9, // sin voz: la música va adelante (ya viene normalizada)
   volumenPop: 0.6,
   fundidoFinal: 18, // cuadros de fundido de la música al final

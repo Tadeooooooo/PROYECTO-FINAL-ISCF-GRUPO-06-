@@ -1,3 +1,6 @@
+# Genera música de PRUEBA con MusicGen (Meta). OJO: los pesos de MusicGen tienen licencia CC-BY-NC 4.0 (no comercial):
+# sirve solo para revisar el montaje con sonido, NO para piezas publicadas de Prestapp.
+# Uso: generar_musica_tiktok.py facebook/musicgen-stereo-medium <carpeta_salida>
 import sys, torch, soundfile as sf
 from transformers import AutoProcessor, MusicgenForConditionalGeneration
 modelo, salida = sys.argv[1], sys.argv[2]
