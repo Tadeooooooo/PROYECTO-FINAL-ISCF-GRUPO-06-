@@ -61,14 +61,15 @@ def zooms():
     r = []; cerca = False
     for i, s in enumerate(SEG):
         p = SEG[i - 1] if i else None
-        if p is None or p["clip"] != s["clip"] or s["tipo"] == "R" or p["tipo"] == "R": cerca = False
+        if p and s["tipo"] == "R" and s["vel"] < 1.5: pass                 # sigue la misma toma: mismo encuadre
+        elif p is None or p["clip"] != s["clip"] or s["tipo"] == "R" or p["tipo"] == "R": cerca = False
         elif s["a"] - (p["a"] + p["n"] / FPS) > .12: cerca = not cerca
         r.append(1.09 if cerca else 1.0)
     return r
 Z = zooms()
 
 def uno(i):
-    s = SEG[i]; n = s["n"]; c = s["clip"]; lut = grado(c); mez = MEZCLA if s["tipo"] == "R" else 1
+    s = SEG[i]; n = s["n"]; c = s["clip"]; lut = grado(c); mez = MEZCLA if s["vel"] > 1.5 else 1
     d = leer(c, n, s["a"], s["vel"], mez); tp = os.path.join(TAP, c + ".json"); T = json.load(open(tp)) if os.path.exists(tp) else {}
     clave = "1698b" if c == "1698" and s["a"] > 43 else c; zb, cx, cy = ENCUADRE.get(clave, (1.0, .5, .45)); z = zb * Z[i]
     if s["tipo"] == "R" and c == "1698": cx = .5
