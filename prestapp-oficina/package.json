@@ -1,0 +1,7 @@
+{
+  "name": "prestapp-oficina",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Entrevistas en la oficina (1080x1920, 30 fps): cortes, subtítulos y sonido en Python + ffmpeg, cierre en Remotion",
+  "dependencies": { "@remotion/cli": "4.0.530", "@remotion/fonts": "4.0.530", "react": "19.2.3", "react-dom": "19.2.3", "remotion": "4.0.530" }
+}
